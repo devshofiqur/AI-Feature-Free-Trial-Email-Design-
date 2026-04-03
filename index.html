@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaFlow AI — Referral & Payment Upload</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    /* ─────────────────────────────────────────────
+       STYLE GUIDE
+       ─────────────────────────────────────────────
+       Primary:     #0033AA (Royal Blue)
+       Accent Blue: #0066FF
+       Accent Teal: #00C49A
+       Dark Navy:   #0A0F2C
+       Text Body:   #3D4A63
+       Text Muted:  #6B7A99
+       Surface:     #F4F7FF
+       Card:        #FFFFFF
+       Border:      #E2E8F8
+
+       Fonts:
+       Headings:    Montserrat 800/900
+       Sub-heads:   Poppins 600
+       Body:        Inter 400/500
+       Labels:      Inter 600 uppercase tracking
+
+       Spacing scale: 8px base → 16/24/32/48/64/96px
+       Border Radius: 12px card / 8px btn / 24px pill
+    ─────────────────────────────────────────────── */
+
+    :root {
+      --primary:      #0033AA;
+      --accent-blue:  #0066FF;
+      --accent-teal:  #00C49A;
+      --dark:         #0A0F2C;
+      --text:         #3D4A63;
+      --muted:        #6B7A99;
+      --surface:      #F4F7FF;
+      --card:         #FFFFFF;
+      --border:       #E2E8F8;
+      --gradient-h:   linear-gradient(140deg, #0A0F2C 0%, #0033AA 55%, #0055CC 100%);
+      --gradient-cta: linear-gradient(135deg, #0066FF, #0044CC);
+      --gradient-teal:linear-gradient(135deg, #00A882, #008866);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: #F0F4FF;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar-glass {
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.6);
+      box-shadow: 0 2px 20px rgba(0,51,170,0.06);
+    }
+    .brand-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 22px;
+      color: var(--dark);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .brand-logo span { color: var(--accent-blue); }
+    .brand-badge {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+    .nav-link-item {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    .nav-link-item:hover { background: var(--surface); color: var(--accent-blue); }
+    .btn-nav-cta {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--gradient-cta);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 22px;
+      text-decoration: none;
+      transition: box-shadow 0.3s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-nav-cta:hover { box-shadow: 0 6px 20px rgba(0,102,255,0.35); transform: translateY(-1px); color: #fff; }
+
+    /* ── HERO ── */
+    .hero-section {
+      background: var(--gradient-h);
+      position: relative;
+      overflow: hidden;
+      padding: 100px 0 0;
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Decorative blobs */
+    .hero-blob-1 {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0,100,255,0.25) 0%, transparent 70%);
+      border-radius: 50%;
+      top: -100px;
+      right: -150px;
+      pointer-events: none;
+    }
+    .hero-blob-2 {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(0,196,154,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      bottom: 80px;
+      left: -80px;
+      pointer-events: none;
+    }
+
+    /* Grid dots overlay */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(77,158,255,0.15);
+      border: 1px solid rgba(77,158,255,0.3);
+      border-radius: 24px;
+      padding: 7px 18px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: #7EC8FF;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow .pulse-dot {
+      width: 7px; height: 7px;
+      background: #00D4AA;
+      border-radius: 50%;
+      animation: pulse-dot 1.6s ease infinite;
+    }
+    @keyframes pulse-dot {
+      0%,100% { opacity:1; transform:scale(1); }
+      50% { opacity:0.5; transform:scale(0.7); }
+    }
+
+    .hero-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(36px, 5.5vw, 60px);
+      line-height: 1.1;
+      color: #FFFFFF;
+      margin: 0 0 24px;
+      letter-spacing: -1.5px;
+    }
+    .hero-title .gradient-text {
+      background: linear-gradient(90deg, #4D9EFF, #00D4AA);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(15px, 1.8vw, 18px);
+      font-weight: 400;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.7;
+      max-width: 540px;
+      margin: 0 0 36px;
+    }
+
+    /* Benefit Points */
+    .benefit-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .benefit-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.5;
+    }
+    .benefit-check {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      background: rgba(0,196,154,0.25);
+      border: 1px solid rgba(0,196,154,0.5);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      font-size: 11px;
+      color: #00D4AA;
+      font-weight: 700;
+    }
+
+    /* CTA Group */
+    .cta-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .btn-primary-hero {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: #0A0F2C;
+      background: linear-gradient(90deg, #4D9EFF, #00D4AA);
+      border: none;
+      border-radius: 10px;
+      padding: 17px 36px;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.25s, box-shadow 0.3s;
+      letter-spacing: 0.2px;
+      animation: hero-cta-pulse 3s ease infinite;
+    }
+    @keyframes hero-cta-pulse {
+      0%,100% { box-shadow: 0 4px 20px rgba(77,158,255,0.35); }
+      50% { box-shadow: 0 4px 36px rgba(0,212,170,0.5); }
+    }
+    .btn-primary-hero:hover {
+      transform: translateY(-3px);
+      color: #0A0F2C;
+    }
+    .btn-ghost-hero {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.85);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 10px;
+      padding: 15px 28px;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-ghost-hero:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.4);
+      color: #fff;
+    }
+
+    /* Free badge */
+    .free-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.55);
+    }
+    .free-badge strong { color: rgba(255,255,255,0.85); }
+
+    /* Hero screenshot */
+    .hero-dashboard {
+      position: relative;
+      z-index: 2;
+      margin-top: 32px;
+    }
+    .hero-dashboard-inner {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px 16px 0 0;
+      padding: 16px 16px 0;
+      overflow: hidden;
+    }
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .browser-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+    .browser-bar .url-bar {
+      flex: 1;
+      background: rgba(255,255,255,0.08);
+      border-radius: 6px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      color: rgba(255,255,255,0.4);
+    }
+    .hero-dashboard img {
+      border-radius: 8px 8px 0 0;
+      display: block;
+      width: 100%;
+      box-shadow: 0 -8px 40px rgba(0,0,0,0.3);
+    }
+
+    /* Float badges on dashboard */
+    .dashboard-float-badge {
+      position: absolute;
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 10px 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 10;
+    }
+    .badge-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      display: flex; align-items:center; justify-content: center;
+      font-size: 16px;
+    }
+    .badge-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .badge-value {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.2;
+    }
+    .float-badge-1 {
+      bottom: 120px; left: -20px;
+      animation: float1 4s ease-in-out infinite;
+    }
+    .float-badge-2 {
+      top: 40px; right: -10px;
+      animation: float2 4s ease-in-out infinite 1s;
+    }
+    @keyframes float1 {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes float2 {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    /* ── FEATURES SECTION ── */
+    .features-section {
+      background: #F0F4FF;
+      padding: 96px 0;
+    }
+
+    .section-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: clamp(28px, 3.5vw, 40px);
+      color: var(--dark);
+      letter-spacing: -1px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 520px;
+    }
+
+    .feature-card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 40px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 24px rgba(0,51,170,0.05);
+      height: 100%;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gradient-cta);
+    }
+    .feature-card.teal::before { background: var(--gradient-teal); }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(0,51,170,0.12);
+    }
+
+    .feature-icon-wrap {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex; align-items:center; justify-content:center;
+      margin-bottom: 24px;
+      font-size: 22px;
+    }
+    .icon-blue { background: #EEF5FF; }
+    .icon-teal { background: #E6FBF6; }
+
+    .feature-number {
+      position: absolute;
+      top: 32px; right: 36px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 48px;
+      font-weight: 900;
+      color: rgba(0,51,170,0.04);
+      letter-spacing: -2px;
+      line-height: 1;
+    }
+
+    .feature-tag {
+      display: inline-block;
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .tag-blue { background: #EEF5FF; color: var(--accent-blue); }
+    .tag-teal { background: #E6FBF6; color: #00A882; }
+
+    .feature-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--dark);
+      margin: 0 0 12px;
+      letter-spacing: -0.5px;
+    }
+    .feature-card p {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin: 0 0 20px;
+    }
+
+    .feature-blist {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .feature-blist li {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .check-blue { color: var(--accent-blue); font-weight: 700; }
+    .check-teal { color: #00A882; font-weight: 700; }
+
+    .feature-screenshot {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(0,51,170,0.08);
+    }
+    .feature-screenshot img {
+      display: block;
+      width: 100%;
+      transition: transform 0.4s;
+    }
+    .feature-card:hover .feature-screenshot img { transform: scale(1.02); }
+
+    .btn-feature {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 8px;
+      padding: 11px 24px;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.2s, box-shadow 0.3s;
+    }
+    .btn-blue { background: var(--gradient-cta); color: #fff; }
+    .btn-blue:hover { box-shadow: 0 6px 20px rgba(0,102,255,0.35); transform: translateY(-2px); color: #fff; }
+    .btn-teal-f { background: var(--gradient-teal); color: #fff; }
+    .btn-teal-f:hover { box-shadow: 0 6px 20px rgba(0,168,130,0.3); transform: translateY(-2px); color: #fff; }
+
+    /* ── STATS STRIP ── */
+    .stats-strip {
+      background: var(--dark);
+      padding: 56px 0;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(36px, 5vw, 52px);
+      color: #FFFFFF;
+      letter-spacing: -2px;
+      margin-bottom: 6px;
+    }
+    .stat-number span { color: #4D9EFF; }
+    .stat-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.5px;
+    }
+    .stat-divider { width: 1px; background: rgba(255,255,255,0.1); height: 60px; margin: auto; }
+
+    /* ── FREE OFFER ── */
+    .offer-section {
+      background: linear-gradient(140deg, #0A0F2C 0%, #001F77 100%);
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .offer-section::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(0,100,255,0.2) 0%, transparent 70%);
+      border-radius: 50%;
+      top: -100px; right: -100px;
+    }
+    .offer-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 24px;
+      padding: 60px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .offer-pill {
+      display: inline-block;
+      background: linear-gradient(90deg, #4D9EFF, #00D4AA);
+      border-radius: 24px;
+      padding: 6px 20px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0A0F2C;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .offer-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(28px, 4vw, 44px);
+      color: #FFFFFF;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+      line-height: 1.15;
+    }
+    .offer-sub {
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      color: rgba(255,255,255,0.65);
+      max-width: 440px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+    .btn-offer {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      color: #0A0F2C;
+      background: linear-gradient(90deg, #4D9EFF, #00D4AA);
+      border: none;
+      border-radius: 12px;
+      padding: 18px 52px;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.25s, box-shadow 0.3s;
+      letter-spacing: 0.2px;
+    }
+    .btn-offer:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0,212,170,0.4);
+      color: #0A0F2C;
+    }
+    .offer-fine {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      color: rgba(255,255,255,0.35);
+      margin-top: 16px;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonial-section {
+      background: #F0F4FF;
+      padding: 80px 0;
+    }
+    .testimonial-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 32px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 20px rgba(0,51,170,0.05);
+      height: 100%;
+    }
+    .stars { color: #FFBA00; font-size: 14px; margin-bottom: 14px; }
+    .testimonial-text {
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      color: var(--dark);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+    .testimonial-author {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .testimonial-author strong { color: var(--dark); display: block; font-size: 14px; margin-bottom: 2px; }
+
+    /* ── STYLE GUIDE SECTION ── */
+    .styleguide-section {
+      background: #FFFFFF;
+      padding: 80px 0;
+      border-top: 1px solid var(--border);
+    }
+    .sg-swatch {
+      width: 100%;
+      height: 56px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+    .sg-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .sg-value {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.5px;
+    }
+    .microcopy-card {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 24px 28px;
+      border-left: 3px solid var(--accent-blue);
+      margin-bottom: 16px;
+    }
+    .microcopy-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .microcopy-text {
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      color: var(--dark);
+      line-height: 1.5;
+      font-weight: 500;
+    }
+    .microcopy-note {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      padding: 48px 0 28px;
+    }
+    .footer-brand {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 24px;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+    .footer-brand span { color: var(--accent-blue); }
+    .footer-tagline {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+    }
+    .footer-link {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-link:hover { color: var(--accent-blue); }
+    .footer-copy {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      color: rgba(255,255,255,0.25);
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 24px;
+      margin-top: 40px;
+    }
+
+    /* ── SCROLL TOP BTN ── */
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 48px;
+      height: 48px;
+      background: var(--gradient-cta);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 24px rgba(0,102,255,0.35);
+      transition: opacity 0.3s, transform 0.3s;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+    #scrollTopBtn.visible { opacity: 1; pointer-events: all; }
+    #scrollTopBtn:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(0,102,255,0.45); }
+    #scrollTopBtn svg { width: 20px; height: 20px; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-section { padding: 80px 0 0; min-height: auto; }
+      .float-badge-1, .float-badge-2 { display: none; }
+      .offer-card { padding: 40px 24px; }
+      .cta-group { flex-direction: column; align-items: flex-start; }
+      .stat-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════════ -->
+<nav class="navbar navbar-glass sticky-top py-3">
+  <div class="container">
+    <div class="d-flex align-items-center w-100">
+      <a href="#" class="brand-logo me-auto">
+        Nexa<span>Flow</span>
+        <span class="brand-badge">AI</span>
+      </a>
+      <div class="d-none d-md-flex align-items-center gap-2 me-3">
+        <a href="#features" class="nav-link-item">Features</a>
+        <a href="#offer" class="nav-link-item">Pricing</a>
+        <a href="#styleguide" class="nav-link-item">Style Guide</a>
+        <a href="email-campaign.html" target="_blank" class="nav-link-item" style="color:var(--accent-blue);font-weight:600;">
+          📧 Email Preview
+        </a>
+      </div>
+      <a href="#offer" class="btn-nav-cta">Try for Free</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     HERO SECTION
+══════════════════════════════════════════════ -->
+<section class="hero-section">
+  <div class="hero-blob-1"></div>
+  <div class="hero-blob-2"></div>
+  <div class="hero-grid"></div>
+
+  <div class="container hero-content">
+    <div class="row align-items-center">
+
+      <!-- Left Content -->
+      <div class="col-lg-6 pb-5">
+        <div class="hero-eyebrow">
+          <div class="pulse-dot"></div>
+          New Feature Launch — Free Until Jul 1
+        </div>
+
+        <h1 class="hero-title">
+          Upload Once.<br/>
+          <span class="gradient-text">AI Automates Everything.</span>
+        </h1>
+
+        <p class="hero-sub">
+          Referral Upload &amp; Payment Upload — two intelligent automation features that eliminate manual data entry, reconciliation errors, and wasted hours. Permanently.
+        </p>
+
+        <ul class="benefit-list">
+          <li>
+            <span class="benefit-check">✓</span>
+            <span>Upload any file format — CSV, XLS, PDF — AI handles it all</span>
+          </li>
+          <li>
+            <span class="benefit-check">✓</span>
+            <span>99.9% AI accuracy with real-time validation &amp; error detection</span>
+          </li>
+          <li>
+            <span class="benefit-check">✓</span>
+            <span>One-click sync to your CRM, ERP, and accounting stack</span>
+          </li>
+          <li>
+            <span class="benefit-check">✓</span>
+            <span>Save 14+ hours per week — no template, no training required</span>
+          </li>
+        </ul>
+
+        <div class="cta-group">
+          <a href="#offer" class="btn-primary-hero">🚀 Try for Free — No Credit Card</a>
+          <a href="#features" class="btn-ghost-hero">See How It Works</a>
+        </div>
+
+        <div class="free-badge">
+          <span>⏰</span>
+          <span><strong>100% Free access</strong> until July 1, 2025 · Full production features</span>
+        </div>
+      </div>
+
+      <!-- Right: Dashboard Visual -->
+      <div class="col-lg-6 position-relative">
+        <div class="hero-dashboard">
+          <!-- Floating Badges -->
+          <div class="dashboard-float-badge float-badge-1" style="left:-10px;">
+            <div class="badge-icon" style="background:#E6FBF6;">💳</div>
+            <div>
+              <div class="badge-label">Payments Processed</div>
+              <div class="badge-value" style="color:#00A882;">+3,842</div>
+            </div>
+          </div>
+          <div class="dashboard-float-badge float-badge-2" style="right:-10px;">
+            <div class="badge-icon" style="background:#EEF5FF;">🎯</div>
+            <div>
+              <div class="badge-label">AI Accuracy</div>
+              <div class="badge-value">99.9%</div>
+            </div>
+          </div>
+
+          <!-- Browser Mockup -->
+          <div class="hero-dashboard-inner">
+            <div class="browser-bar">
+              <div class="browser-dot" style="background:#FF5F57;"></div>
+              <div class="browser-dot" style="background:#FFBD2E;"></div>
+              <div class="browser-dot" style="background:#28CA41;"></div>
+              <div class="url-bar">app.nexaflow.ai/upload</div>
+            </div>
+            <img src="https://i.ibb.co.com/yBm33KzZ/ephoto-1551288049-bebda4e38f71.jpg"
+                 alt="NexaFlow AI Upload Dashboard" />
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     STATS STRIP
+══════════════════════════════════════════════ -->
+<section class="stats-strip">
+  <div class="container">
+    <div class="row g-4 align-items-center text-center">
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-number">87<span>%</span></div>
+          <div class="stat-label">Reduction in manual entry</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-number">3<span>×</span></div>
+          <div class="stat-label">Faster payment processing</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-number">99<span>.9%</span></div>
+          <div class="stat-label">AI accuracy rate</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-number">2<span>K+</span></div>
+          <div class="stat-label">Finance teams onboarded</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FEATURES SECTION
+══════════════════════════════════════════════ -->
+<section class="features-section" id="features">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-eyebrow">AI-Powered Features</div>
+      <h2 class="section-title">Two Features. Zero Manual Work.</h2>
+      <p class="section-sub mx-auto">
+        Built for finance and operations teams who need speed, accuracy, and zero tolerance for error.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Feature 1 -->
+      <div class="col-lg-6">
+        <div class="feature-card">
+          <div class="feature-number">01</div>
+          <div class="feature-tag tag-blue">Feature 01</div>
+          <div class="feature-icon-wrap icon-blue">🎯</div>
+          <h3>Referral Upload</h3>
+          <p>Upload your referral files in any format. Our AI engine reads, validates, deduplicates, and maps every record to your CRM automatically — no template, no manual mapping.</p>
+
+          <div class="feature-screenshot">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=560&q=80&auto=format&fit=crop"
+                 alt="Referral Upload Interface" />
+          </div>
+
+          <ul class="feature-blist">
+            <li><span class="check-blue">✓</span> Accepts CSV, XLS, XLSX, PDF — any format</li>
+            <li><span class="check-blue">✓</span> Auto-deduplication — zero duplicate records</li>
+            <li><span class="check-blue">✓</span> Real-time validation with error highlighting</li>
+            <li><span class="check-blue">✓</span> Direct CRM push — HubSpot, Salesforce, Pipedrive</li>
+          </ul>
+
+          <a href="#offer" class="btn-feature btn-blue">Try Referral Upload Free →</a>
+        </div>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="col-lg-6">
+        <div class="feature-card teal">
+          <div class="feature-number">02</div>
+          <div class="feature-tag tag-teal">Feature 02</div>
+          <div class="feature-icon-wrap icon-teal">💳</div>
+          <h3>Payment Upload</h3>
+          <p>Upload bulk payment records from any bank export or accounting software. AI categorizes, reconciles, and pushes clean data to your finance stack — instantly and accurately.</p>
+
+          <div class="feature-screenshot">
+            <img src="https://www.travelexbank.com.br/wp-content/uploads/2023/06/mass-payments.jpg"
+                 alt="Payment Upload Interface" />
+          </div>
+
+          <ul class="feature-blist">
+            <li><span class="check-teal">✓</span> 135+ currencies with real-time FX normalization</li>
+            <li><span class="check-teal">✓</span> AI auto-categorizes by your chart of accounts</li>
+            <li><span class="check-teal">✓</span> One-click sync to QuickBooks, Xero, NetSuite</li>
+            <li><span class="check-teal">✓</span> Audit-ready export with full transaction history</li>
+          </ul>
+
+          <a href="#offer" class="btn-feature btn-teal-f">Try Payment Upload Free →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════════ -->
+<section class="testimonial-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-eyebrow">Customer Stories</div>
+      <h2 class="section-title">Teams Love NexaFlow AI</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"NexaFlow's AI upload saved our team 14 hours a week in manual reconciliation. The accuracy is simply unmatched."</p>
+          <div class="testimonial-author">
+            <strong>Sarah Mitchell</strong>
+            VP of Finance, TechCorp Global
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Referral Upload alone replaced two full-time data entry roles. ROI was positive from day one — literally day one."</p>
+          <div class="testimonial-author">
+            <strong>Marcus Chen</strong>
+            Head of Operations, ScaleUp SaaS
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"We uploaded 40,000 payment records in under 3 minutes. Our accountant cried tears of joy — I'm not exaggerating."</p>
+          <div class="testimonial-author">
+            <strong>Priya Sharma</strong>
+            CFO, GrowthStack Inc.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FREE OFFER CTA
+══════════════════════════════════════════════ -->
+<section class="offer-section" id="offer">
+  <div class="container">
+    <div class="offer-card">
+      <div class="offer-pill">🎁 Limited Time — Free Access</div>
+      <h2 class="offer-title">
+        Both Features. 100% Free.<br/>Until July 1, 2025.
+      </h2>
+      <p class="offer-sub">
+        No credit card required. No trial limitations. Full production access from day one. Upgrade when you're ready — we earn your trust first.
+      </p>
+      <a href="#" class="btn-offer">Get Free Access Now</a>
+      <div class="row justify-content-center mt-4 g-3">
+        <div class="col-auto">
+          <span style="font-family:'Inter',sans-serif;font-size:12px;color:rgba(255,255,255,0.4);">✓ No credit card</span>
+        </div>
+        <div class="col-auto">
+          <span style="font-family:'Inter',sans-serif;font-size:12px;color:rgba(255,255,255,0.4);">✓ Setup in 5 minutes</span>
+        </div>
+        <div class="col-auto">
+          <span style="font-family:'Inter',sans-serif;font-size:12px;color:rgba(255,255,255,0.4);">✓ Cancel anytime</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     STYLE GUIDE + MICROCOPY
+══════════════════════════════════════════════ -->
+<section class="styleguide-section" id="styleguide">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-eyebrow">Brand System</div>
+      <h2 class="section-title">Style Guide & Microcopy</h2>
+      <p class="section-sub mx-auto">Complete design tokens, typography scale, and B2B SaaS microcopy for developers and designers.</p>
+    </div>
+
+    <!-- Colors -->
+    <div class="mb-5">
+      <h5 class="fw-bold mb-3" style="font-family:'Montserrat',sans-serif;color:var(--dark);">Color Palette</h5>
+      <div class="row g-3">
+        <div class="col-6 col-md-2">
+          <div class="sg-swatch" style="background:#0A0F2C;"></div>
+          <div class="sg-label">Dark Navy</div>
+          <div class="sg-value">#0A0F2C</div>
+        </div>
+        <div class="col-6 col-md-2">
+          <div class="sg-swatch" style="background:#0033AA;"></div>
+          <div class="sg-label">Primary Blue</div>
+          <div class="sg-value">#0033AA</div>
+        </div>
+        <div class="col-6 col-md-2">
+          <div class="sg-swatch" style="background:#0066FF;"></div>
+          <div class="sg-label">Accent Blue</div>
+          <div class="sg-value">#0066FF</div>
+        </div>
+        <div class="col-6 col-md-2">
+          <div class="sg-swatch" style="background:#00C49A;"></div>
+          <div class="sg-label">Accent Teal</div>
+          <div class="sg-value">#00C49A</div>
+        </div>
+        <div class="col-6 col-md-2">
+          <div class="sg-swatch" style="background:#F4F7FF;border:1px solid #E2E8F8;"></div>
+          <div class="sg-label">Surface</div>
+          <div class="sg-value">#F4F7FF</div>
+        </div>
+        <div class="col-6 col-md-2">
+          <div class="sg-swatch" style="background:#6B7A99;"></div>
+          <div class="sg-label">Text Muted</div>
+          <div class="sg-value">#6B7A99</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Typography -->
+    <div class="mb-5">
+      <h5 class="fw-bold mb-3" style="font-family:'Montserrat',sans-serif;color:var(--dark);">Typography Scale</h5>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div style="background:var(--surface);border-radius:12px;padding:20px;border:1px solid var(--border);">
+            <div style="font-size:10px;font-weight:700;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">HEADING H1</div>
+            <div style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:28px;color:var(--dark);letter-spacing:-1px;">Montserrat 900</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;">60px / -1.5px tracking</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div style="background:var(--surface);border-radius:12px;padding:20px;border:1px solid var(--border);">
+            <div style="font-size:10px;font-weight:700;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">BODY TEXT</div>
+            <div style="font-family:'Poppins',sans-serif;font-size:18px;color:var(--text);">Poppins 400</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;">16–18px / 1.7 line-height</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div style="background:var(--surface);border-radius:12px;padding:20px;border:1px solid var(--border);">
+            <div style="font-size:10px;font-weight:700;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">LABELS & UI</div>
+            <div style="font-family:'Inter',sans-serif;font-size:18px;font-weight:600;color:var(--text);">Inter 600</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;">11–14px / uppercase / tracked</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Microcopy -->
+    <div>
+      <h5 class="fw-bold mb-3" style="font-family:'Montserrat',sans-serif;color:var(--dark);">B2B SaaS Microcopy</h5>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="microcopy-card">
+            <div class="microcopy-label">Hero Headline</div>
+            <div class="microcopy-text">Upload Once. AI Automates Everything.</div>
+            <div class="microcopy-note">Bold verb-action format. Positions AI as the active agent.</div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="microcopy-card">
+            <div class="microcopy-label">Primary CTA</div>
+            <div class="microcopy-text">🚀 Try for Free — No Credit Card</div>
+            <div class="microcopy-note">Addresses the #1 conversion barrier upfront.</div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="microcopy-card">
+            <div class="microcopy-label">Urgency Trigger</div>
+            <div class="microcopy-text">Free access expires July 1, 2025. Upgrade anytime.</div>
+            <div class="microcopy-note">Creates time pressure without feeling predatory.</div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="microcopy-card">
+            <div class="microcopy-label">Feature Sub-headline</div>
+            <div class="microcopy-text">Zero Reconciliation Errors. Zero Manual Work.</div>
+            <div class="microcopy-note">Outcome-first framing. Pain point elimination.</div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="microcopy-card">
+            <div class="microcopy-label">Social Proof Tag</div>
+            <div class="microcopy-text">Trusted by 2,400+ finance & ops teams worldwide</div>
+            <div class="microcopy-note">Specific number builds credibility over vague claims.</div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="microcopy-card">
+            <div class="microcopy-label">Onboarding Hook</div>
+            <div class="microcopy-text">Setup in under 5 minutes. No template. No training.</div>
+            <div class="microcopy-note">Removes implementation friction fear — critical for B2B.</div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="microcopy-card">
+            <div class="microcopy-label">Email Subject Line</div>
+            <div class="microcopy-text">Your team is wasting 14 hours/week on this (fix it free)</div>
+            <div class="microcopy-note">Pain-led subject. Parenthetical CTA drives open rates.</div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="microcopy-card">
+            <div class="microcopy-label">Risk Reversal</div>
+            <div class="microcopy-text">We earn your trust first. Upgrade when you're ready.</div>
+            <div class="microcopy-note">Removes sales pressure. Builds brand confidence.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     EMAIL CAMPAIGN LINK SECTION
+══════════════════════════════════════════════ -->
+<section style="background:#F0F4FF;padding:48px 0;border-top:1px solid #E2E8F8;">
+  <div class="container">
+    <div style="background:#FFFFFF;border-radius:20px;padding:40px;border:1px solid #E2E8F8;box-shadow:0 4px 24px rgba(0,51,170,0.06);display:flex;align-items:center;gap:32px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:220px;">
+        <div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#0066FF;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">📧 Email Campaign</div>
+        <h3 style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:22px;color:#0A0F2C;margin:0 0 8px;letter-spacing:-0.5px;">HTML Email Template</h3>
+        <p style="font-family:'Inter',sans-serif;font-size:14px;color:#6B7A99;margin:0;line-height:1.6;">HTML email template ready for this campaign. Use it on Mailchimp, SendGrid, or any ESP.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="email-campaign.html" target="_blank"
+           style="font-family:'Montserrat',sans-serif;font-size:14px;font-weight:700;color:#FFFFFF;background:linear-gradient(135deg,#0066FF,#0044CC);border-radius:10px;padding:13px 28px;text-decoration:none;display:inline-block;transition:transform 0.2s;"
+           onmouseover="this.style.transform='translateY(-2px)'"
+           onmouseout="this.style.transform='translateY(0)'">
+          📧 Email Preview
+        </a>
+        <a href="email-campaign.html" download
+           style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;color:#0066FF;background:#EEF5FF;border:1px solid #C8DCFF;border-radius:10px;padding:13px 24px;text-decoration:none;display:inline-block;">
+          ⬇ Download HTML
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-md-4">
+        <div class="footer-brand">Nexa<span>Flow</span> AI</div>
+        <div class="footer-tagline">AI-powered automation for modern finance teams</div>
+      </div>
+      <div class="col-md-2">
+        <div style="font-family:'Inter',sans-serif;font-size:12px;font-weight:700;color:rgba(255,255,255,0.3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;">Product</div>
+        <div class="d-flex flex-column gap-2">
+          <a href="#" class="footer-link">Referral Upload</a>
+          <a href="#" class="footer-link">Payment Upload</a>
+          <a href="#" class="footer-link">Integrations</a>
+          <a href="#" class="footer-link">Pricing</a>
+        </div>
+      </div>
+      <div class="col-md-2">
+        <div style="font-family:'Inter',sans-serif;font-size:12px;font-weight:700;color:rgba(255,255,255,0.3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;">Company</div>
+        <div class="d-flex flex-column gap-2">
+          <a href="#" class="footer-link">About</a>
+          <a href="#" class="footer-link">Blog</a>
+          <a href="#" class="footer-link">Careers</a>
+          <a href="#" class="footer-link">Contact</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div style="font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;color:#FFFFFF;margin-bottom:8px;">Free until July 1</div>
+        <p style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:16px;">Get full access today. No credit card needed.</p>
+        <a href="#offer" class="btn-feature btn-blue">Get Free Access</a>
+      </div>
+    </div>
+    <div class="footer-copy">
+      © 2026 Dev-Shofiqr | All Right Reserved.
+      <a href="#" class="footer-link">Privacy</a> ·
+      <a href="#" class="footer-link">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to Top Button -->
+<button id="scrollTopBtn" aria-label="Scroll to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="18 15 12 9 6 15"></polyline>
+  </svg>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Scroll Top Button
+  const scrollBtn = document.getElementById('scrollTopBtn');
+  window.addEventListener('scroll', () => {
+    scrollBtn.classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // Animate stats on scroll
+  const animateValue = (el, start, end, duration) => {
+    let startTime = null;
+    const step = (timestamp) => {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(ease * (end - start) + start);
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.feature-card, .testimonial-card, .microcopy-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
